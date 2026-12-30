@@ -1,359 +1,149 @@
-/* ===============================================
-   TAHA HADDAD — PORTFOLIO INTERACTIVE ENGINE
-   =============================================== */
-
+/* Taha Haddad — portfolio interactions, no external JavaScript dependencies */
 document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const theme = $('#themeToggle');
+  function applyTheme(value) {
+    root.dataset.theme = value;
+    $('#themeIcon').textContent = value === 'dark' ? '☀' : '☾';
+    const label = value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    theme.setAttribute('aria-label', label);
+    theme.title = label;
+    try { localStorage.setItem('taha-portfolio-theme', value); } catch (_) {}
+  }
+  applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  theme.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-    // ===== PRELOADER =====
-    const preloader = document.getElementById('preloader');
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            preloader.classList.add('loaded');
-            setTimeout(() => { preloader.style.display = 'none'; }, 600);
-        }, 2000);
+  const nav = $('#navbar'), navToggle = $('#navToggle'), navList = $('#navLinks');
+  const links = $$('.nav-link'), sections = links.map(a => document.getElementById(a.dataset.section)).filter(Boolean);
+  const back = $('#backToTop');
+  function mobileMenu(open) {
+    navToggle.classList.toggle('active',open);
+    navList.classList.toggle('active',open);
+    navToggle.setAttribute('aria-expanded',String(open));
+  }
+  navToggle.addEventListener('click', () => mobileMenu(!navList.classList.contains('active')));
+  links.forEach(link => link.addEventListener('click', () => mobileMenu(false)));
+  document.addEventListener('keydown', event => { if(event.key === 'Escape') mobileMenu(false); });
+  if (back) back.addEventListener('click', () => window.scrollTo({top:0,behavior:reduce?'instant':'smooth'}));
+  let pending = false;
+  function updateScroll() {
+    pending=false;
+    const y=window.scrollY;
+    nav.classList.toggle('scrolled',y>50);
+    if(back) back.classList.toggle('visible',y>500);
+    const total = root.scrollHeight-window.innerHeight;
+    $('#scrollProgress').style.transform = 'scaleX('+(total>0?Math.min(1,Math.max(0,y/total)):0)+')';
+    let current=sections[0]?.id;
+    for(const section of sections) if(section.getBoundingClientRect().top <= 150) current=section.id;
+    if(total>0 && y>=total-5) current=sections[sections.length-1]?.id;
+    for(const link of links) {
+      const active=link.dataset.section===current;
+      link.classList.toggle('active',active);
+      if(active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateScroll);}},{passive:true});
+  window.addEventListener('resize',updateScroll);
+  updateScroll();
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add('visible'); reveal.unobserve(entry.target);
+      }
+    },{threshold:0.06});
+    root.classList.add('js-reveal');
+    $$('.animate-on-scroll').forEach(el=>reveal.observe(el));
+    // Focus must always make interactive elements visible.
+    document.addEventListener('focusin', e=>e.target.closest('.animate-on-scroll')?.classList.add('visible'));
+  }
+
+  // Short focus transition, stops when the tab is hidden or reduced motion is requested.
+  const typed=$('#typedText');
+  const words=['Production Engineering','Process FMEA','Industrial Systems','Automotive Manufacturing','Continuous Improvement','Industrial Digitalization'];
+  let word=0;
+  if(typed && !reduce) {
+    typed.setAttribute('aria-hidden','true');
+    typed.parentElement.setAttribute('aria-label','Focus: Production Engineering, Process FMEA, Industrial Systems, Automotive Manufacturing, Continuous Improvement and Industrial Digitalization');
+    setInterval(()=>{
+      if(document.hidden || window.scrollY>window.innerHeight) return;
+      word=(word+1)%words.length;
+      typed.textContent=words[word];
+    },3200);
+  }
+
+  // Search and filter together; results remain accessible and are announced.
+  const filters=$$('.filter-btn'), cards=$$('.project-card'), search=$('#projectSearch'), count=$('#projectCount');
+  let category='all';
+  function normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function filterProjects() {
+    const query=normalize(search.value.trim());
+    let shown=0;
+    for(const card of cards) {
+      const match=(category==='all'||card.dataset.category.split(/\s+/).includes(category)) && normalize(card.textContent).includes(query);
+      card.classList.toggle('hidden',!match);
+      if(match){shown++; card.classList.add('visible');}
+    }
+    for(const b of filters) {
+      const active=b.dataset.filter===category;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed',String(active));
+    }
+    count.textContent=shown===0?'No matching projects. Try another search or filter.':shown+' of '+cards.length+' projects';
+    updateScroll();
+  }
+  filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;filterProjects();}));
+  search.addEventListener('input',filterProjects);
+  filterProjects();
+
+  // Native dialog lightbox with keyboard navigation, focus restoration and link fallback.
+  const dialog=$('#imageDialog');
+  const gallery=$$('.experience-visual a, .project-media a, .leo-gallery a');
+  let currentGallery=[], imageIndex=0, origin=null;
+  function displayImage() {
+    const link=currentGallery[imageIndex], img=$('img',link);
+    $('#viewerImage').src=link.getAttribute('href');
+    $('#viewerImage').alt=img.alt;
+    $('#viewerCaption').textContent=link.closest('figure')?.querySelector('figcaption')?.textContent.trim() || img.alt;
+    $('#viewerCount').textContent=(imageIndex+1)+' / '+currentGallery.length;
+    $('#viewerPrev').disabled=imageIndex===0;
+    $('#viewerNext').disabled=imageIndex===currentGallery.length-1;
+  }
+  function step(direction) {
+    const next=imageIndex+direction;
+    if(next>=0 && next<currentGallery.length){imageIndex=next;displayImage();}
+  }
+  gallery.forEach(link=>{
+    const img=$('img',link);
+    link.setAttribute('aria-label','View larger image: '+img.alt);
+    link.addEventListener('click', e=>{
+      if(typeof dialog.showModal!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      origin=link;
+      currentGallery=gallery.filter(a=>!a.closest('.project-card.hidden'));
+      imageIndex=currentGallery.indexOf(link);
+      displayImage();dialog.showModal();$('#viewerClose').focus();
+      document.body.style.overflow='hidden';
     });
+  });
+  $('#viewerClose').addEventListener('click',()=>dialog.close());
+  $('#viewerPrev').addEventListener('click',()=>step(-1));
+  $('#viewerNext').addEventListener('click',()=>step(1));
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}if(e.key==='ArrowRight'){e.preventDefault();step(1);}});
+  dialog.addEventListener('close',()=>{document.body.style.overflow='';origin?.focus();});
 
-    // Fallback if load event already fired
-    if (document.readyState === 'complete') {
-        setTimeout(() => {
-            preloader.classList.add('loaded');
-            setTimeout(() => { preloader.style.display = 'none'; }, 600);
-        }, 2000);
-    }
-
-
-    // ===== PARTICLE CANVAS (Hero Background) =====
-    const canvas = document.getElementById('particleCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animationId;
-
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    class Particle {
-        constructor() {
-            this.reset();
-        }
-
-        reset() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 0.5;
-            this.speedX = (Math.random() - 0.5) * 0.5;
-            this.speedY = (Math.random() - 0.5) * 0.5;
-            this.opacity = Math.random() * 0.5 + 0.1;
-            this.color = Math.random() > 0.5 ? '0, 212, 170' : '0, 180, 216';
-        }
-
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
-
-            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-        }
-
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
-            ctx.fill();
-        }
-    }
-
-    function initParticles() {
-        const count = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
-        particles = [];
-        for (let i = 0; i < count; i++) {
-            particles.push(new Particle());
-        }
-    }
-
-    function drawConnections() {
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < 150) {
-                    const opacity = (1 - dist / 150) * 0.15;
-                    ctx.beginPath();
-                    ctx.strokeStyle = `rgba(0, 212, 170, ${opacity})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Background gradient overlay
-        const gradient = ctx.createRadialGradient(
-            canvas.width / 2, canvas.height / 2, 0,
-            canvas.width / 2, canvas.height / 2, canvas.width / 1.5
-        );
-        gradient.addColorStop(0, 'rgba(0, 212, 170, 0.02)');
-        gradient.addColorStop(1, 'rgba(10, 14, 23, 0)');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        particles.forEach(p => {
-            p.update();
-            p.draw();
-        });
-        drawConnections();
-        animationId = requestAnimationFrame(animateParticles);
-    }
-
-    initParticles();
-    animateParticles();
-
-
-    // ===== TYPING EFFECT =====
-    const typedEl = document.getElementById('typedText');
-    const words = [
-        'Industrial Maintenance',
-        'Supplier Quality',
-        'Automation & PLC',
-        'IoT & Embedded Systems',
-        'ERP / SAP Integration',
-        'Industry 4.0',
-        'PCB Design',
-        'Reliability Engineering'
-    ];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typeSpeed = 80;
-
-    function typeEffect() {
-        const currentWord = words[wordIndex];
-
-        if (isDeleting) {
-            typedEl.textContent = currentWord.substring(0, charIndex - 1);
-            charIndex--;
-            typeSpeed = 40;
-        } else {
-            typedEl.textContent = currentWord.substring(0, charIndex + 1);
-            charIndex++;
-            typeSpeed = 80;
-        }
-
-        if (!isDeleting && charIndex === currentWord.length) {
-            typeSpeed = 2000; // pause at end
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-            typeSpeed = 500;
-        }
-
-        setTimeout(typeEffect, typeSpeed);
-    }
-
-    typeEffect();
-
-
-    // ===== NAVBAR SCROLL =====
-    const navbar = document.getElementById('navbar');
-    const backToTop = document.getElementById('backToTop');
-    const sections = document.querySelectorAll('.section, .hero-section');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-
-        // Navbar background
-        if (scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        // Back to top
-        if (scrollY > 500) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
-        }
-
-        // Active nav link based on scroll
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            if (scrollY >= sectionTop) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('data-section') === current) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    // Back to top click
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-
-    // ===== MOBILE NAVIGATION =====
-    const navToggle = document.getElementById('navToggle');
-    const navLinksList = document.getElementById('navLinks');
-
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinksList.classList.toggle('active');
-    });
-
-    // Close mobile nav on link click
-    navLinksList.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinksList.classList.remove('active');
-        });
-    });
-
-
-    // ===== SCROLL ANIMATIONS (Intersection Observer) =====
-    const animElements = document.querySelectorAll('.animate-on-scroll');
-
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    animElements.forEach(el => observer.observe(el));
-
-
-    // ===== COUNTER ANIMATION =====
-    const statNumbers = document.querySelectorAll('.stat-number');
-
-    const counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                const target = parseInt(el.getAttribute('data-count'));
-                let current = 0;
-                const increment = target / 40;
-                const duration = 1500;
-                const stepTime = duration / 40;
-
-                const counter = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        el.textContent = target;
-                        clearInterval(counter);
-                    } else {
-                        el.textContent = Math.floor(current);
-                    }
-                }, stepTime);
-
-                counterObserver.unobserve(el);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    statNumbers.forEach(num => counterObserver.observe(num));
-
-
-    // ===== PROJECT FILTER =====
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            // Update active filter button
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filter = btn.getAttribute('data-filter');
-
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filter === 'all' || category.includes(filter)) {
-                    card.classList.remove('hidden');
-                    card.style.animation = 'fadeInUp 0.5s ease forwards';
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        });
-    });
-
-
-    // ===== CONTACT FORM =====
-    const contactForm = document.getElementById('contactForm');
-    const submitBtn = document.getElementById('submitBtn');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            // Visual feedback
-            const originalContent = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-            submitBtn.style.background = 'linear-gradient(135deg, #00d4aa 0%, #00b4d8 100%)';
-            submitBtn.disabled = true;
-
-            setTimeout(() => {
-                submitBtn.innerHTML = originalContent;
-                submitBtn.disabled = false;
-                contactForm.reset();
-            }, 3000);
-        });
-    }
-
-
-    // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            e.preventDefault();
-            const targetEl = document.querySelector(targetId);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-
+  // Static contact form: creates an email draft, never sends it automatically.
+  const form=$('#contactForm');
+  if(form) form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    const subject=encodeURIComponent(String(data.get('subject')));
+    const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message'));
+    $('#formStatus').textContent='Your email application should open. Review the draft and send it manually.';
+    window.location.href='mailto:haddad.taha@esprit.tn?subject='+subject+'&body='+body;
+  });
 });
-
-// ===== CSS ANIMATION KEYFRAMES (injected via JS for fadeInUp) =====
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-`;
-document.head.appendChild(style);

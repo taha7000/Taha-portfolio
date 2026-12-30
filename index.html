@@ -1,124 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Taha Haddad - Mechatronics Engineer specializing in Industrial Maintenance, Supplier Quality, Automation, IoT & Embedded Systems, and ERP Integration. Based in Tunisia.">
-    <meta name="keywords"
-        content="Mechatronics Engineer, Industrial Maintenance, IoT, Automation, Supplier Quality, ERP, SAP, Industry 4.0, Tunisia">
+    <meta name="description" content="Taha Haddad — Production Engineer in automotive manufacturing, process FMEA, industrial systems and digitalization. Portfolio of engineering experiences and projects.">
+    <meta name="keywords" content="Taha Haddad, Production Engineer, Automotive Manufacturing, FMEA, PFMEA, IATF 16949, Industrial Systems, Power BI, Automation, Tunisia">
     <meta name="author" content="Taha Haddad">
-    <title>Taha Haddad | Mechatronics Engineer — Portfolio</title>
+    <title>Taha Haddad | Production Engineer — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <script>try { const t=localStorage.getItem('taha-portfolio-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; } catch(e) {}</script>
+  <!-- Vercel Web Analytics for static HTML -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
-    <!-- ===================== PRELOADER ===================== -->
-    <div id="preloader">
-        <div class="loader-content">
-            <div class="loader-gear">
-                <svg viewBox="0 0 100 100" width="80" height="80">
-                    <path
-                        d="M50 10 L54 2 L58 10 L66 6 L64 14 L72 14 L68 22 L76 26 L70 30 L76 36 L68 36 L72 44 L64 42 L66 50 L58 46 L54 54 L50 46 L46 54 L42 46 L34 50 L36 42 L28 44 L32 36 L24 36 L30 30 L24 26 L32 22 L28 14 L36 14 L34 6 L42 10 L46 2 Z"
-                        fill="none" stroke="var(--accent-primary)" stroke-width="2" />
-                    <circle cx="50" cy="28" r="10" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
-                </svg>
-            </div>
-            <div class="loader-text">INITIALIZING SYSTEMS</div>
-            <div class="loader-bar">
-                <div class="loader-bar-fill"></div>
-            </div>
-        </div>
-    </div>
-
+    <div id="scrollProgress" aria-hidden="true"></div>
     <!-- ===================== NAVIGATION ===================== -->
     <nav id="navbar" class="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Taha Hadda Portfolio<span class="logo-bracket">/&gt;</span>
-            </a>
+            <a href="#hero" class="nav-logo"><span class="logo-bracket">&lt;</span>Taha Haddad<span class="logo-bracket">/&gt;</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
                 <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-                <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                <li><a href="#experience" class="nav-link" data-section="experience">Career</a></li>
                 <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
                 <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
                 <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+                <li><a href="#community" class="nav-link" data-section="community">Community</a></li>
                 <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">☀</span></button>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
+            </div>
         </div>
     </nav>
 
     <!-- ===================== HERO SECTION ===================== -->
     <section id="hero" class="hero-section">
-        <div class="hero-bg-animation">
-            <canvas id="particleCanvas"></canvas>
-        </div>
+        <div class="hero-bg-animation" aria-hidden="true"></div>
         <div class="hero-wrapper">
             <div class="hero-image animate-on-scroll">
                 <div class="hero-image-frame">
-                    <img src="WhatsApp Image 2026-03-12 at 1.17.34 AM.jpeg" alt="Taha Haddad - Mechatronics Engineer">
+                    <img src="WhatsApp%20Image%202026-03-12%20at%201.17.34%20AM.jpeg" alt="Taha Haddad — Production Engineer">
                 </div>
                 <div class="hero-image-decoration"></div>
             </div>
             <div class="hero-content">
                 <div class="hero-badge animate-on-scroll">
-                    <i class="fas fa-microchip"></i>
-                    <span>Mechatronics Engineer</span>
-                </div>
+<i class="fas fa-industry"></i><span>Production Engineer · Automotive Manufacturing</span>
+</div>
                 <h1 class="hero-title animate-on-scroll">
                     <span class="hero-greeting">Hello, I'm</span>
                     <span class="hero-name">Taha Haddad</span>
                     <span class="hero-typed-container">
-                        <span class="hero-typed-prefix">I specialize in </span>
-                        <span class="hero-typed" id="typedText"></span>
+                        <span class="hero-typed-prefix">Focus: </span>
+                        <span class="hero-typed" id="typedText">Production Engineering</span>
                         <span class="typed-cursor">|</span>
                     </span>
                 </h1>
-                <p class="hero-description animate-on-scroll">
-                    Mechatronics Engineer with expertise in <strong>industrial maintenance</strong>,
-                    <strong>supplier quality</strong>, <strong>automation</strong>, <strong>ERP integration</strong>,
-                    and <strong>IoT-based systems</strong>. Passionate about Industry 4.0, embedded systems,
-                    and driving industrial digitalization.
-                </p>
+                <p class="hero-description animate-on-scroll">Mechatronics Engineer working in <strong>automotive wiring harness manufacturing at LEONI</strong>. My background combines <strong>production engineering, process risk analysis (FMEA), industrial automation</strong> and digitalization to support reliable and efficient industrial processes.</p>
                 <div class="hero-cta animate-on-scroll">
-                    <a href="#projects" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i>
-                        View Projects
-                    </a>
-                    <a href="#contact" class="btn btn-outline">
-                        <i class="fas fa-envelope"></i>
-                        Get in Touch
-                    </a>
-                </div>
+<a href="#experience" class="btn btn-primary"><i class="fas fa-briefcase"></i> Explore Experience</a><a href="#projects" class="btn btn-outline"><i class="fas fa-project-diagram"></i> View Projects</a><a href="https://www.linkedin.com/in/taha-haddad/" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+</div>
             </div>
         </div>
         <div class="hero-stats animate-on-scroll">
-            <div class="stat-item">
-                <span class="stat-number" data-count="1">0</span>
-                <span class="stat-label">Industry Experiences</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" data-count="6">0</span>
-                <span class="stat-label">Technical Projects</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" data-count="2">0</span>
-                <span class="stat-label">Certifications</span>
-            </div>
-        </div>
+<div class="stat-item">
+<span class="stat-focus">LEONI</span><span class="stat-label">Production Engineering</span>
+</div>
+<div class="stat-item">
+<span class="stat-focus">FMEA</span><span class="stat-label">Process Risk Analysis</span>
+</div>
+<div class="stat-item">
+<span class="stat-focus">Industry 4.0</span><span class="stat-label">Industrial Digitalization</span>
+</div>
+</div>
         <a href="#about" class="hero-scroll-indicator">
             <span class="scroll-text">Scroll Down</span>
             <div class="scroll-arrows">
@@ -139,30 +108,14 @@
             </div>
             <div class="about-grid">
                 <div class="about-content animate-on-scroll">
-                    <p class="about-text">
-                        I am a <strong>Mechatronics Engineer</strong> graduated from <strong>ESPRIT</strong> (École
-                        Supérieure Privée
-                        d'Ingénierie et de Technologie) with a specialization in <strong>Management Systems and
-                            Automation</strong>.
-                        My journey in engineering began with a degree in <strong>Mechanical Engineering</strong> with
-                        a focus on Industrial Maintenance from ISET Bizerte.
-                    </p>
-                    <p class="about-text">
-                        Through multiple internships across major industrial companies, I've developed practical
-                        expertise
-                        in <strong>supplier quality management</strong>, <strong>PLC programming</strong>,
-                        <strong>reliability engineering</strong>, and <strong>industrial safety</strong>. I am
-                        passionate about
-                        leveraging technology—especially <strong>IoT</strong>, <strong>AI</strong>, and <strong>ERP
-                            systems</strong>—to
-                        drive operational excellence and digital transformation in manufacturing environments.
-                    </p>
+                    <p class="about-text">I am a <strong>Mechatronics Engineer</strong> and <strong>Production Engineer at LEONI Mateur South</strong>, working in the automotive wiring harness manufacturing environment. My work focuses on process risk analysis, production performance and continuous improvement.</p>
+                    <p class="about-text">My engineering background combines mechanical engineering and industrial maintenance with automation and digitalization. During my final-year project at <strong>CASCO Automotive Tunisia</strong>, I developed a digital incoming inspection and quality reporting system based on Microsoft 365 and Power BI. I aim to contribute to production management, technical coordination and industrial performance.</p>
                     <div class="about-info-grid">
                         <div class="info-item">
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <span class="info-label">Location</span>
-                                <span class="info-value">Bizerte, Tunisia</span>
+                                <span class="info-value">Tunisia</span>
                             </div>
                         </div>
                         <div class="info-item">
@@ -182,8 +135,8 @@
                         <div class="info-item">
                             <i class="fas fa-certificate"></i>
                             <div>
-                                <span class="info-label">Certifications</span>
-                                <span class="info-value">ISO 9001 Audit, NVIDIA AI</span>
+                                <span class="info-label">Industry</span>
+                                <span class="info-value">Automotive manufacturing</span>
                             </div>
                         </div>
                     </div>
@@ -191,23 +144,23 @@
                 <div class="about-highlights animate-on-scroll">
                     <div class="highlight-card">
                         <div class="highlight-icon"><i class="fas fa-industry"></i></div>
-                        <h3>Industry 4.0</h3>
-                        <p>Bridging traditional manufacturing with smart, data-driven systems.</p>
+                        <h3>Production Engineering</h3>
+                        <p>Process performance, manufacturing operations and continuous improvement.</p>
                     </div>
                     <div class="highlight-card">
                         <div class="highlight-icon"><i class="fas fa-shield-alt"></i></div>
-                        <h3>Quality Assurance</h3>
-                        <p>IATF 16949, ISO 9001, and PPAP compliance expertise.</p>
+                        <h3>FMEA &amp; Risk Analysis</h3>
+                        <p>Process failure mode analysis, prevention and IATF 16949 quality environment.</p>
                     </div>
                     <div class="highlight-card">
                         <div class="highlight-icon"><i class="fas fa-cogs"></i></div>
-                        <h3>Automation & IoT</h3>
-                        <p>STM32, Arduino, MQTT, and smart monitoring systems.</p>
+                        <h3>Industrial Automation</h3>
+                        <p>PLC, embedded systems and automation projects.</p>
                     </div>
                     <div class="highlight-card">
-                        <div class="highlight-icon"><i class="fas fa-database"></i></div>
-                        <h3>ERP Systems</h3>
-                        <p>SAP S/4HANA integration for end-to-end process management.</p>
+                        <div class="highlight-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h3>Industrial Digitalization</h3>
+                        <p>Power BI, Power Automate, Microsoft Forms and SharePoint.</p>
                     </div>
                 </div>
             </div>
@@ -231,36 +184,87 @@
                     <div class="timeline-card">
                         <div class="timeline-card-header">
                             <div class="timeline-date">
+<i class="fas fa-calendar-alt"></i> Apr 2026 — Present</div>
+                            <span class="timeline-badge">Current</span>
+                        </div>
+                        <h3 class="timeline-title">Production Engineer</h3>
+                        <h4 class="timeline-company">
+<i class="fas fa-building"></i> LEONI — Mateur South, Tunisia</h4>
+                        <ul class="timeline-details">
+<li>Member of the Production &amp; Infrastructure department in automotive wiring harness manufacturing.</li>
+<li>Conduct Process FMEA to identify potential failure modes, assess risk and support preventive actions.</li>
+<li>Contribute to production performance monitoring, process optimization and problem solving.</li>
+<li>Support continuous improvement and collaboration across industrial and quality functions.</li>
+</ul>
+                        <div class="timeline-tags">
+<span class="tag">Production Engineering</span><span class="tag">Wiring Harness</span><span class="tag">PFMEA</span><span class="tag">Risk Analysis</span><span class="tag">IATF 16949</span><span class="tag">Continuous Improvement</span>
+</div>
+                    </div>
+                <figure class="experience-visual"><a href="leoni-production-engineer.png" class="gallery-link" target="_blank" rel="noopener noreferrer"><img src="leoni-production-engineer.png" alt="AI-generated portrait of Taha Haddad in LEONI workwear" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>AI-generated illustration</figcaption></figure>
+</div>
+
+                <div class="timeline-item animate-on-scroll" data-side="left">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-card-header">
+                            <div class="timeline-date">
                                 <i class="fas fa-calendar-alt"></i>
                                 Mar 2025 — Sep 2025
                             </div>
-                            <span class="timeline-badge">Latest</span>
+                            <span class="timeline-badge badge-alt">Engineering Final Year Project</span>
                         </div>
                         <h3 class="timeline-title">Supplier Quality Engineer Intern</h3>
                         <h4 class="timeline-company">
-                            <i class="fas fa-building"></i>
-                            Casco Automotive Tunisie
-                        </h4>
+<i class="fas fa-building"></i> CASCO Automotive Tunisia</h4>
                         <ul class="timeline-details">
-                            <li>Analyzed supplier non-conformities and improved inspection processes</li>
-                            <li>Digitalized quality management using Microsoft Forms & Power BI dashboards</li>
-                            <li>Developed application to consolidate non-conformities (cables, PCBs, plastic/metal
-                                parts) with dynamic dashboards</li>
-                            <li>Supported IATF audits and client audits through digitalized inspection results</li>
-                            <li>Prepared supplier scorecards and PPAP documentation</li>
-                            <li>Proposed scalable solution compliant with ISO 9001 & IATF 16949</li>
-                        </ul>
+<li>Supported supplier quality and incoming inspection of automotive components.</li>
+<li>Developed two digital inspection forms covering electronic and electromechanical components.</li>
+<li>Created automated workflows and centralized inspection data using Microsoft Forms, Power Automate, Excel and SharePoint.</li>
+<li>Built Power BI dashboards and a supplier performance reporting framework.</li>
+<li>Documented inspection criteria and digital workflows to improve traceability.</li>
+</ul>
                         <div class="timeline-tags">
-                            <span class="tag">Supplier Quality</span>
-                            <span class="tag">Power BI</span>
-                            <span class="tag">PPAP</span>
-                            <span class="tag">IATF 16949</span>
-                            <span class="tag">ISO 9001</span>
-                        </div>
+<span class="tag">Supplier Quality</span><span class="tag">Incoming Inspection</span><span class="tag">Power BI</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span>
+</div>
                     </div>
-                </div>
+                <figure class="experience-visual"><a href="casco-supplier-quality.webp" class="gallery-link" target="_blank" rel="noopener noreferrer"><img src="casco-supplier-quality.webp" alt="AI-generated illustration of Taha Haddad working on a supplier quality dashboard" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>AI-generated illustration</figcaption></figure>
+</div>
 
                 <!-- Experience 2 -->
+                <!-- Experience 3 -->
+                <!-- Experience 4 -->
+                <!-- Experience 5 -->
+                <div class="timeline-item animate-on-scroll" data-side="right">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-card-header">
+                            <div class="timeline-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                Aug 2023 — Sep 2023
+                            </div>
+                        </div>
+                        <h3 class="timeline-title">PLC / Industrial Maintenance Intern</h3>
+                        <h4 class="timeline-company">
+                            <i class="fas fa-building"></i>
+                            Les Ciments de Bizerte
+                        </h4>
+                        <ul class="timeline-details">
+                            <li>Programmed and maintained Programmable Logic Controllers (PLC)</li>
+                            <li>Hands-on troubleshooting of industrial automation systems</li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span class="tag">PLC</span>
+                            <span class="tag">Industrial Maintenance</span>
+                            <span class="tag">Automation</span>
+                        </div>
+                    </div>
+                <figure class="experience-visual"><a href="ciments-de-bizerte.png" class="gallery-link" target="_blank" rel="noopener noreferrer"><img src="ciments-de-bizerte.png" alt="AI-generated portrait of Taha Haddad wearing safety equipment at a cement plant" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>AI-generated illustration</figcaption></figure>
+</div>
+
                 <div class="timeline-item animate-on-scroll" data-side="left">
                     <div class="timeline-marker">
                         <div class="timeline-dot"></div>
@@ -290,39 +294,10 @@
                             <span class="tag">Process Analysis</span>
                         </div>
                     </div>
-                </div>
+                <figure class="experience-visual"><a href="stir-refinery.png" class="gallery-link" target="_blank" rel="noopener noreferrer"><img src="stir-refinery.png" alt="AI-generated portrait of Taha Haddad in safety equipment at a refinery" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>AI-generated illustration</figcaption></figure>
+</div>
 
-                <!-- Experience 3 -->
                 <div class="timeline-item animate-on-scroll" data-side="right">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot"></div>
-                    </div>
-                    <div class="timeline-card">
-                        <div class="timeline-card-header">
-                            <div class="timeline-date">
-                                <i class="fas fa-calendar-alt"></i>
-                                Aug 2023 — Sep 2023
-                            </div>
-                        </div>
-                        <h3 class="timeline-title">PLC / Industrial Maintenance Intern</h3>
-                        <h4 class="timeline-company">
-                            <i class="fas fa-building"></i>
-                            Les Ciments de Bizerte
-                        </h4>
-                        <ul class="timeline-details">
-                            <li>Programmed and maintained Programmable Logic Controllers (PLC)</li>
-                            <li>Hands-on troubleshooting of industrial automation systems</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">PLC</span>
-                            <span class="tag">Industrial Maintenance</span>
-                            <span class="tag">Automation</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Experience 4 -->
-                <div class="timeline-item animate-on-scroll" data-side="left">
                     <div class="timeline-marker">
                         <div class="timeline-dot"></div>
                     </div>
@@ -333,7 +308,7 @@
                                 Jun 2021 — Jul 2021
                             </div>
                         </div>
-                        <h3 class="timeline-title">Maintenance & Reliability Intern</h3>
+                        <h3 class="timeline-title">Maintenance &amp; Reliability Intern</h3>
                         <h4 class="timeline-company">
                             <i class="fas fa-building"></i>
                             Les Ciments de Bizerte
@@ -349,10 +324,10 @@
                             <span class="tag">Failure Analysis</span>
                         </div>
                     </div>
-                </div>
+                <figure class="experience-visual"><a href="ciments-de-bizerte.png" class="gallery-link" target="_blank" rel="noopener noreferrer"><img src="ciments-de-bizerte.png" alt="AI-generated portrait of Taha Haddad wearing safety equipment at a cement plant" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>AI-generated illustration</figcaption></figure>
+</div>
 
-                <!-- Experience 5 -->
-                <div class="timeline-item animate-on-scroll" data-side="right">
+                <div class="timeline-item animate-on-scroll" data-side="left">
                     <div class="timeline-marker">
                         <div class="timeline-dot"></div>
                     </div>
@@ -379,7 +354,8 @@
                             <span class="tag">Pump Maintenance</span>
                         </div>
                     </div>
-                </div>
+                <figure class="experience-visual"><a href="stir-refinery.png" class="gallery-link" target="_blank" rel="noopener noreferrer"><img src="stir-refinery.png" alt="AI-generated portrait of Taha Haddad in safety equipment at a refinery" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>AI-generated illustration</figcaption></figure>
+</div>
             </div>
         </div>
     </section>
@@ -392,19 +368,92 @@
                 <h2 class="section-title">Featured Projects</h2>
                 <div class="section-line"></div>
             </div>
-            <div class="projects-filter animate-on-scroll">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="iot">IoT & Embedded</button>
-                <button class="filter-btn" data-filter="design">Mech. & PCB Design</button>
-                <button class="filter-btn" data-filter="software">Software & ERP</button>
+            <div class="project-toolbar">
+                <label class="project-search"><i class="fas fa-search" aria-hidden="true"></i><input id="projectSearch" type="search" placeholder="Search projects, tools or skills…" aria-label="Search projects, tools or skills"></label>
+                <p id="projectCount" role="status" aria-live="polite"></p>
             </div>
+            <div class="projects-filter animate-on-scroll" aria-label="Filter projects">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="production">Industrial Digitalization</button><button class="filter-btn" data-filter="iot">IoT &amp; Embedded</button>
+                <button class="filter-btn" data-filter="design">Mech. &amp; PCB Design</button>
+                <button class="filter-btn" data-filter="robotics">Robotics &amp; AI</button>
+                <button class="filter-btn" data-filter="software">Software &amp; ERP</button>
+            <button class="filter-btn" data-filter="creative">AI &amp; Industrial Communication</button>
+</div>
             <div class="projects-grid">
-                <!-- Project 1 -->
+                <div class="project-card animate-on-scroll" data-category="software production"><div class="project-card-inner">
+<div class="project-header">
+<div class="project-icon"><i class="fas fa-chart-line"></i></div>
+<span class="project-type">Industrial Digitalization</span>
+</div>
+<h3 class="project-title">Digital Incoming Quality Control</h3>
+<p class="project-desc">Engineering final-year project: a Microsoft 365-based workflow to digitize incoming inspection, consolidate quality data and support supplier performance reporting.</p>
+<figure class="project-media dashboard-preview">
+    <a href="casco-quality-dashboard-public.png" target="_blank" rel="noopener noreferrer">
+        <img src="casco-quality-dashboard-public.png" alt="Supplier Quality Inspection Dashboard — public presentation with operational data withheld" loading="lazy" decoding="async">
+    </a>
+    <figcaption><strong>Supplier Quality Inspection Dashboard</strong><br>AI-assisted public illustration adapted from the original Power BI dashboard. Chart proportions are illustrative; operational figures and references are withheld.</figcaption>
+</figure>
+<figure class="project-media"><a href="casco-site.webp" target="_blank" rel="noopener noreferrer"><img src="casco-site.webp" alt="CASCO Automotive Tunisia site exterior provided for project context" loading="lazy" decoding="async"></a><figcaption>CASCO Automotive Tunisia — industrial project context</figcaption></figure>
+<ul class="project-features">
+<li>
+<i class="fas fa-check-circle"></i> Digital inspection forms and automated workflows</li>
+<li>
+<i class="fas fa-check-circle"></i> Structured data and centralized documentation</li>
+<li>
+<i class="fas fa-check-circle"></i> Power BI reporting and supplier performance indicators</li>
+<li>
+<i class="fas fa-check-circle"></i> User guidance and inspection traceability</li>
+</ul>
+<div class="project-tech">
+<span>Microsoft Forms</span><span>Power Automate</span><span>Excel</span><span>SharePoint</span><span>Power BI</span>
+</div>
+<div class="project-org">
+<i class="fas fa-building"></i> CASCO Automotive Tunisia — 2025</div>
+</div></div>
+<article class="project-card project-featured leo-project animate-on-scroll" data-category="creative" id="leo-pi">
+  <div class="project-card-inner">
+    <div class="project-header">
+      <div class="project-icon"><i class="fas fa-palette"></i></div>
+      <span class="project-type">AI &amp; Industrial Communication</span>
+    </div>
+    <h3 class="project-title">LEO P&amp;I — AI-Powered Engineering Visual Identity</h3>
+    <p class="project-desc leo-intro">I developed an AI-assisted visual identity concept for the Production &amp; Infrastructure department, combining automotive engineering, character design and visual storytelling to communicate industrial topics and represent engineering teams.</p>
+    <div class="leo-gallery">
+      <figure class="leo-mascot">
+        <a href="leo-pi-mascot.webp" target="_blank" rel="noopener noreferrer" aria-label="View LEO P&amp;I mascot in full size">
+          <img src="leo-pi-mascot.webp" alt="LEO P&amp;I, an original blue and silver robotic lion holding an automotive wiring harness" loading="lazy" decoding="async">
+        </a>
+        <figcaption>Original mascot concept — AI-assisted creation</figcaption>
+      </figure>
+      <figure class="leo-alert">
+        <a href="leo-pi-team-alert.webp" target="_blank" rel="noopener noreferrer" aria-label="View engineering communication concept in full size">
+          <img src="leo-pi-team-alert.webp" alt="LEO P&amp;I and four engineering team characters in a futuristic illustrated alert scenario" loading="lazy" decoding="async">
+        </a>
+        <figcaption>Engineering team alert concept — screen figures are illustrative, not verified company performance data.</figcaption>
+      </figure>
+    </div>
+    <ul class="project-features leo-features">
+      <li>
+<i class="fas fa-check-circle"></i> Mascot concept and visual identity development</li>
+      <li>
+<i class="fas fa-check-circle"></i> AI-assisted graphic design and character storytelling</li>
+      <li>
+<i class="fas fa-check-circle"></i> Visual communication concepts for Production, FMEA, Industrial Engineering and Drawing teams</li>
+    </ul>
+    <div class="project-tech">
+<span>Generative AI</span><span>Visual Identity</span><span>Industrial Communication</span><span>Creative Design</span>
+</div>
+    <div class="project-org">
+<i class="fas fa-building"></i> LEONI Mateur South — 2026 · Concept project</div>
+    <p class="leo-note">Concept illustration, not an official corporate mascot or a report of actual industrial events.</p>
+  </div>
+</article><!-- Project 1 -->
                 <div class="project-card animate-on-scroll" data-category="iot">
                     <div class="project-card-inner">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-cloud-sun-rain"></i></div>
-                            <span class="project-type">IoT & Embedded</span>
+                            <span class="project-type">IoT &amp; Embedded</span>
                         </div>
                         <h3 class="project-title">Smart Environmental Monitoring System</h3>
                         <p class="project-desc">
@@ -412,12 +461,16 @@
                             control and live dashboard visualization.
                         </p>
                         <ul class="project-features">
-                            <li><i class="fas fa-check-circle"></i> IoT-based temperature, humidity & air quality
+                            <li>
+<i class="fas fa-check-circle"></i> IoT-based temperature, humidity &amp; air quality
                                 monitoring</li>
-                            <li><i class="fas fa-check-circle"></i> STM32 integration with servo-controlled water flow
+                            <li>
+<i class="fas fa-check-circle"></i> STM32 integration with servo-controlled water flow
                             </li>
-                            <li><i class="fas fa-check-circle"></i> Node-RED & MQTT data pipeline</li>
-                            <li><i class="fas fa-check-circle"></i> Web & mobile real-time dashboards</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Node-RED &amp; MQTT data pipeline</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Web &amp; mobile real-time dashboards</li>
                         </ul>
                         <div class="project-tech">
                             <span>STM32</span>
@@ -433,41 +486,105 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card animate-on-scroll" data-category="iot design">
+                <div class="project-card harvest-project animate-on-scroll" data-category="iot design" id="tech-harvest">
                     <div class="project-card-inner">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-seedling"></i></div>
-                            <span class="project-type">IoT & AI</span>
+                            <span class="project-type">IoT &amp; AI</span>
                         </div>
-                        <h3 class="project-title">Smart Greenhouse</h3>
-                        <p class="project-desc">
-                            Intelligent greenhouse integrating electrical design, mechanical design, and AI models
-                            for precision agriculture and smart farming.
-                        </p>
+                        <h3 class="project-title">Tech Harvest Innovations — Smart Greenhouse IoT &amp; AI</h3>
+                        <p class="project-desc">Tech Harvest Innovations aims to improve crop management, disease detection and resource optimization through connected sensors, data analytics and machine learning. Built a greenhouse monitoring system combining environmental sensing, automated decision support and real-time visualization, from hardware integration to CNN model training.</p>
+                        <div class="harvest-overview">
+                        <figure class="project-media"><a href="tech-harvest-innovations.webp" target="_blank" rel="noopener noreferrer"><img src="tech-harvest-innovations.webp" alt="Tech Harvest Innovations project infographic illustrating smart agriculture, AI crop disease detection, environmental monitoring, market insights and decision support" width="1254" height="1254" loading="lazy" decoding="async"></a><figcaption><strong>Tech Harvest Innovations — Project Overview</strong> · Illustrative project infographic.</figcaption></figure>
+                        <figure class="project-media"><a href="smart-greenhouse-team.webp" target="_blank" rel="noopener noreferrer"><img src="smart-greenhouse-team.webp" alt="Smart Greenhouse project team with a greenhouse prototype and presentation equipment" loading="lazy" decoding="async"></a><figcaption>Academic project team and prototype presentation</figcaption></figure>
+                        </div>
+                        <section class="harvest-technical" aria-label="Node-RED technical implementation">
+                            <h4 class="harvest-technical-heading">Technical implementation — Node-RED dashboard</h4>
+                            <figure class="project-media">
+                                <a href="tech-harvest-nodered-live.webp" target="_blank" rel="noopener noreferrer">
+                                    <img src="tech-harvest-nodered-live.webp" alt="Original Node-RED dashboard screenshot showing sensor data gauges, weather information, alert thresholds and servo and LED control buttons" loading="lazy" decoding="async">
+                                </a>
+                                <figcaption><strong>Live monitoring and control</strong> — sensor readings, weather information, configurable temperature and humidity alert thresholds, and servo/LED controls.</figcaption>
+                            </figure>
+                            <figure class="project-media">
+                                <a href="tech-harvest-nodered-history.webp" target="_blank" rel="noopener noreferrer">
+                                    <img src="tech-harvest-nodered-history.webp" alt="Original Node-RED dashboard screenshot showing time-series charts and a history table of timestamped sensor readings" loading="lazy" decoding="async">
+                                </a>
+                                <figcaption><strong>Data visualization and history</strong> — live charts and a timestamped readings table.</figcaption>
+                            </figure>
+                            <p class="form-note">Original project screenshots; displayed sensor values are historical readings, not a live feed.</p>
+                        </section>
+                        <div class="project-challenge">
+                            <strong>Project objectives</strong>
+                            <p>Build an integrated crop monitoring and decision-support system; combine advanced sensors, analytics and machine learning; provide timely insights into crop health, environmental conditions and market dynamics; and support actionable recommendations for more efficient agricultural operations.</p>
+                        </div>
                         <ul class="project-features">
-                            <li><i class="fas fa-check-circle"></i> Electrical schematics designed with ISIS</li>
-                            <li><i class="fas fa-check-circle"></i> Mechanical structure modeled in SolidWorks</li>
-                            <li><i class="fas fa-check-circle"></i> Python AI models for plant disease prediction</li>
-                            <li><i class="fas fa-check-circle"></i> Irrigation, fertilization & yield optimization</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span>SolidWorks</span>
-                            <span>ISIS</span>
-                            <span>Python</span>
-                            <span>AI/ML</span>
-                        </div>
+<li>
+<i class="fas fa-check-circle"></i> ESP32 architecture with temperature, humidity and light sensors, MQTT and Node-RED dashboard</li>
+<li>
+<i class="fas fa-check-circle"></i> Trained a TensorFlow CNN for image-based plant disease detection</li>
+<li>
+<i class="fas fa-check-circle"></i> AI-assisted irrigation, treatment recommendations and market price forecasting</li>
+<li>
+<i class="fas fa-check-circle"></i> SolidWorks CAD and additive manufacturing of sensor mounts and housing</li>
+</ul>
+                        <div class="project-challenge">
+<strong>Engineering challenge</strong><p>Synchronizing CNN inference with real-time sensor data on edge hardware, while controlling latency and preserving monitoring continuity.</p>
+</div>
+<div class="project-tech">
+<span>ESP32</span><span>MQTT</span><span>Node-RED</span><span>TensorFlow</span><span>CNN</span><span>Python</span><span>SolidWorks</span><span>Additive Manufacturing</span>
+</div>
                         <div class="project-org">
                             <i class="fas fa-university"></i> ESPRIT — Jan – May 2024
                         </div>
                     </div>
                 </div>
 
+
+                <!-- SCARA academic robotics project -->
+                <article class="project-card project-featured scara-project animate-on-scroll" data-category="robotics design" id="scara-project">
+                    <div class="project-card-inner">
+                        <div class="project-header">
+                            <div class="project-icon"><i class="fas fa-robot"></i></div>
+                            <span class="project-type">Robotics &amp; AI</span>
+                        </div>
+                        <h3 class="project-title">AI-Based 4-DOF SCARA Manipulator for Educational Applications</h3>
+                        <p class="project-desc">Designed and developed a four-degree-of-freedom SCARA robot manipulator integrating artificial intelligence for educational applications, based on the SDCS concept. The objective was to demonstrate core principles of robotics, automation and intelligent control.</p>
+                        <div class="scara-gallery">
+                            <figure class="project-media">
+                                <a href="scara-mechanical-design.webp" target="_blank" rel="noopener noreferrer">
+                                    <img src="scara-mechanical-design.webp" alt="CAD rendering of the 4-DOF SCARA robot's mechanical assembly, including arm links, vertical guide and gripper" width="778" height="583" loading="lazy" decoding="async">
+                                </a>
+                                <figcaption><strong>Mechanical design</strong> — CAD rendering of the SCARA manipulator.</figcaption>
+                            </figure>
+                            <figure class="project-media">
+                                <a href="scara-project-infographic.webp" target="_blank" rel="noopener noreferrer">
+                                    <img src="scara-project-infographic.webp" alt="Educational SCARA project infographic presenting system modeling, kinematic analysis and SDCS intelligent control" width="1254" height="1254" loading="lazy" decoding="async">
+                                </a>
+                                <figcaption><strong>Project overview</strong> — illustrative infographic provided for the educational concept.</figcaption>
+                            </figure>
+                        </div>
+                        <ul class="project-features">
+                            <li><i class="fas fa-check-circle"></i> Mechanical architecture and four-degree-of-freedom manipulator design</li>
+                            <li><i class="fas fa-check-circle"></i> Kinematic analysis and matrix-based calculations</li>
+                            <li><i class="fas fa-check-circle"></i> Robotic system modeling and intelligent control based on the SDCS concept</li>
+                            <li><i class="fas fa-check-circle"></i> AI integration for an educational robotics and automation application</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span>SCARA</span><span>4-DOF Robotics</span><span>Mechanical Design</span><span>Kinematics</span><span>Matrix Calculations</span><span>System Modeling</span><span>SDCS</span><span>Control Systems</span><span>Artificial Intelligence</span><span>Mechatronics</span>
+                        </div>
+                        <div class="project-org">
+                            <i class="fas fa-university"></i> ESPRIT · Academic robotics project
+                        </div>
+                    </div>
+                </article>
+
                 <!-- Project 3 -->
                 <div class="project-card animate-on-scroll" data-category="design">
                     <div class="project-card-inner">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-wind"></i></div>
-                            <span class="project-type">PCB & Electronics</span>
+                            <span class="project-type">PCB &amp; Electronics</span>
                         </div>
                         <h3 class="project-title">AeroGuardESPR — Air Quality Monitoring PCB</h3>
                         <p class="project-desc">
@@ -475,10 +592,14 @@
                             sensors and electronic CAD tools.
                         </p>
                         <ul class="project-features">
-                            <li><i class="fas fa-check-circle"></i> PCB design for real-time air quality sensing</li>
-                            <li><i class="fas fa-check-circle"></i> PM2.5/PM10 particulate sensors integration</li>
-                            <li><i class="fas fa-check-circle"></i> NOx & CO2 gas sensors</li>
-                            <li><i class="fas fa-check-circle"></i> Arduino data processing & Altium Designer layout
+                            <li>
+<i class="fas fa-check-circle"></i> PCB design for real-time air quality sensing</li>
+                            <li>
+<i class="fas fa-check-circle"></i> PM2.5/PM10 particulate sensors integration</li>
+                            <li>
+<i class="fas fa-check-circle"></i> NOx &amp; CO2 gas sensors</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Arduino data processing &amp; Altium Designer layout
                             </li>
                         </ul>
                         <div class="project-tech">
@@ -495,22 +616,26 @@
                 </div>
 
                 <!-- Project 4 -->
-                <div class="project-card animate-on-scroll" data-category="software">
+                <div class="project-card animate-on-scroll" data-category="software production">
                     <div class="project-card-inner">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-boxes-stacked"></i></div>
                             <span class="project-type">Industrial Software</span>
                         </div>
-                        <h3 class="project-title">Material Tracking & Management System</h3>
+                        <h3 class="project-title">Material Tracking &amp; Management System</h3>
                         <p class="project-desc">
                             Production material tracking system with real-time alerts, maintenance KPI
                             calculations, and automated reporting.
                         </p>
                         <ul class="project-features">
-                            <li><i class="fas fa-check-circle"></i> WinDev interface for material level tracking</li>
-                            <li><i class="fas fa-check-circle"></i> Real-time production alerts</li>
-                            <li><i class="fas fa-check-circle"></i> MTTR & MTBF KPI calculations</li>
-                            <li><i class="fas fa-check-circle"></i> Excel data export functionality</li>
+                            <li>
+<i class="fas fa-check-circle"></i> WinDev interface for material level tracking</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Real-time production alerts</li>
+                            <li>
+<i class="fas fa-check-circle"></i> MTTR &amp; MTBF KPI calculations</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Excel data export functionality</li>
                         </ul>
                         <div class="project-tech">
                             <span>WinDev</span>
@@ -532,15 +657,16 @@
                             <span class="project-type">ERP</span>
                         </div>
                         <h3 class="project-title">SAP S/4HANA ERP Integration</h3>
-                        <p class="project-desc">
-                            End-to-end ERP integration project applying SAP S/4HANA modules
-                            across the full manufacturing lifecycle.
-                        </p>
+                        <p class="project-desc">Academic ERP project exploring SAP S/4HANA modules across the manufacturing lifecycle.</p>
                         <ul class="project-features">
-                            <li><i class="fas fa-check-circle"></i> FI module — Supplier invoicing</li>
-                            <li><i class="fas fa-check-circle"></i> MM module — Material management</li>
-                            <li><i class="fas fa-check-circle"></i> PP module — Production planning</li>
-                            <li><i class="fas fa-check-circle"></i> PM & AM — Plant maintenance & asset management</li>
+                            <li>
+<i class="fas fa-check-circle"></i> FI module — Supplier invoicing</li>
+                            <li>
+<i class="fas fa-check-circle"></i> MM module — Material management</li>
+                            <li>
+<i class="fas fa-check-circle"></i> PP module — Production planning</li>
+                            <li>
+<i class="fas fa-check-circle"></i> PM &amp; AM — Plant maintenance &amp; asset management</li>
                         </ul>
                         <div class="project-tech">
                             <span>SAP S/4HANA</span>
@@ -563,14 +689,16 @@
                             <div class="project-icon"><i class="fas fa-hard-hat"></i></div>
                             <span class="project-type">HSE</span>
                         </div>
-                        <h3 class="project-title">HSE — Health, Safety & Environment</h3>
+                        <h3 class="project-title">HSE — Health, Safety &amp; Environment</h3>
                         <p class="project-desc">
                             Industrial safety project focused on machine risk analysis and
                             application of HSE standards.
                         </p>
                         <ul class="project-features">
-                            <li><i class="fas fa-check-circle"></i> Machine risk assessment</li>
-                            <li><i class="fas fa-check-circle"></i> Industrial HSE standards application</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Machine risk assessment</li>
+                            <li>
+<i class="fas fa-check-circle"></i> Industrial HSE standards application</li>
                         </ul>
                         <div class="project-tech">
                             <span>Risk Analysis</span>
@@ -591,111 +719,65 @@
         <div class="container">
             <div class="section-header animate-on-scroll">
                 <span class="section-tag"><i class="fas fa-tools"></i> Expertise</span>
-                <h2 class="section-title">Skills & Technologies</h2>
+                <h2 class="section-title">Skills &amp; Technologies</h2>
                 <div class="section-line"></div>
             </div>
             <div class="skills-grid">
-                <!-- Industrial -->
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-industry"></i></div>
-                        <h3>Industrial Engineering</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fas fa-wrench"></i> Industrial Maintenance</span>
-                        <span class="skill-tag"><i class="fas fa-chart-line"></i> Reliability Engineering</span>
-                        <span class="skill-tag"><i class="fas fa-check-double"></i> Supplier Quality</span>
-                        <span class="skill-tag"><i class="fas fa-sliders-h"></i> Process Optimization</span>
-                        <span class="skill-tag"><i class="fas fa-shield-alt"></i> Industrial Safety</span>
-                        <span class="skill-tag"><i class="fas fa-robot"></i> Automation</span>
-                    </div>
-                </div>
-
-                <!-- Quality -->
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-award"></i></div>
-                        <h3>Quality & Standards</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fas fa-search"></i> AMDEC / FMECA</span>
-                        <span class="skill-tag"><i class="fas fa-file-alt"></i> PPAP</span>
-                        <span class="skill-tag"><i class="fas fa-certificate"></i> ISO 9001</span>
-                        <span class="skill-tag"><i class="fas fa-car"></i> IATF 16949</span>
-                        <span class="skill-tag"><i class="fas fa-exclamation-triangle"></i> Non-conformity
-                            Analysis</span>
-                        <span class="skill-tag"><i class="fas fa-clipboard-check"></i> Inspection Process
-                            Improvement</span>
-                    </div>
-                </div>
-
-                <!-- Embedded IoT -->
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-microchip"></i></div>
-                        <h3>Embedded & IoT</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fas fa-microchip"></i> STM32</span>
-                        <span class="skill-tag"><i class="fas fa-microchip"></i> Arduino</span>
-                        <span class="skill-tag"><i class="fas fa-broadcast-tower"></i> MQTT</span>
-                        <span class="skill-tag"><i class="fas fa-project-diagram"></i> Node-RED</span>
-                        <span class="skill-tag"><i class="fas fa-plug"></i> Sensors Integration</span>
-                        <span class="skill-tag"><i class="fas fa-tachometer-alt"></i> Real-Time Monitoring</span>
-                    </div>
-                </div>
-
-                <!-- Software & Tools -->
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-laptop-code"></i></div>
-                        <h3>Software & Tools</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fas fa-cube"></i> SolidWorks</span>
-                        <span class="skill-tag"><i class="fas fa-cube"></i> CATIA</span>
-                        <span class="skill-tag"><i class="fas fa-calculator"></i> MATLAB</span>
-                        <span class="skill-tag"><i class="fas fa-book-open"></i> Jupyter Notebook</span>
-                        <span class="skill-tag"><i class="fas fa-microchip"></i> STM32CubeMX</span>
-                        <span class="skill-tag"><i class="fas fa-drafting-compass"></i> Altium Designer</span>
-                        <span class="skill-tag"><i class="fas fa-server"></i> SAP ERP</span>
-                        <span class="skill-tag"><i class="fas fa-code"></i> WinDev</span>
-                        <span class="skill-tag"><i class="fas fa-chart-bar"></i> Power BI</span>
-                        <span class="skill-tag"><i class="fas fa-file-excel"></i> Excel</span>
-                    </div>
-                </div>
-
-                <!-- Engineering -->
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-cogs"></i></div>
-                        <h3>Engineering</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fas fa-water"></i> Fluid Mechanics</span>
-                        <span class="skill-tag"><i class="fas fa-pencil-ruler"></i> Mechanical Design</span>
-                        <span class="skill-tag"><i class="fas fa-ethernet"></i> PCB Design</span>
-                        <span class="skill-tag"><i class="fas fa-network-wired"></i> PLC</span>
-                        <span class="skill-tag"><i class="fas fa-exchange-alt"></i> ERP Integration</span>
-                        <span class="skill-tag"><i class="fas fa-tachometer-alt"></i> Dashboard Development</span>
-                    </div>
-                </div>
-
-                <!-- Soft Skills -->
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-users"></i></div>
-                        <h3>Soft Skills</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fas fa-brain"></i> Stress Management</span>
-                        <span class="skill-tag"><i class="fas fa-sync-alt"></i> Adaptability</span>
-                        <span class="skill-tag"><i class="fas fa-user-shield"></i> Autonomy</span>
-                        <span class="skill-tag"><i class="fas fa-handshake"></i> Teamwork</span>
-                        <span class="skill-tag"><i class="fas fa-clock"></i> Time Management</span>
-                    </div>
-                </div>
-            </div>
+<div class="skill-category animate-on-scroll">
+<div class="skill-category-header">
+<div class="skill-category-icon"><i class="fas fa-industry"></i></div>
+<h3>Production &amp; Industrial Engineering</h3>
+</div>
+<div class="skill-tags">
+<span class="skill-tag">Production Engineering</span><span class="skill-tag">Process Optimization</span><span class="skill-tag">Automotive Wiring Harness</span><span class="skill-tag">Performance Monitoring</span><span class="skill-tag">Continuous Improvement</span><span class="skill-tag">Problem Solving</span>
+</div>
+</div>
+<div class="skill-category animate-on-scroll">
+<div class="skill-category-header">
+<div class="skill-category-icon"><i class="fas fa-shield-alt"></i></div>
+<h3>FMEA &amp; Automotive Quality</h3>
+</div>
+<div class="skill-tags">
+<span class="skill-tag">PFMEA / AMDEC</span><span class="skill-tag">Risk Analysis</span><span class="skill-tag">IATF 16949</span><span class="skill-tag">Supplier Quality</span><span class="skill-tag">Incoming Inspection</span><span class="skill-tag">Non-conformity Analysis</span><span class="skill-tag">APQP &amp; PPAP knowledge</span><span class="skill-tag">8D / PDCA</span><span class="skill-tag">ISO 9001</span>
+</div>
+</div>
+<div class="skill-category animate-on-scroll">
+<div class="skill-category-header">
+<div class="skill-category-icon"><i class="fas fa-chart-bar"></i></div>
+<h3>Industrial Digitalization</h3>
+</div>
+<div class="skill-tags">
+<span class="skill-tag">Power BI</span><span class="skill-tag">Power Automate</span><span class="skill-tag">Microsoft Forms</span><span class="skill-tag">SharePoint</span><span class="skill-tag">Excel</span><span class="skill-tag">Dashboard Development</span><span class="skill-tag">SAP S/4HANA (academic project)</span>
+</div>
+</div>
+<div class="skill-category animate-on-scroll">
+<div class="skill-category-header">
+<div class="skill-category-icon"><i class="fas fa-microchip"></i></div>
+<h3>Automation &amp; Embedded Systems</h3>
+</div>
+<div class="skill-tags">
+<span class="skill-tag">PLC / TIA Portal</span><span class="skill-tag">STM32</span><span class="skill-tag">Arduino</span><span class="skill-tag">MQTT</span><span class="skill-tag">Node-RED</span><span class="skill-tag">Sensors Integration</span><span class="skill-tag">Python</span>
+</div>
+</div>
+<div class="skill-category animate-on-scroll">
+<div class="skill-category-header">
+<div class="skill-category-icon"><i class="fas fa-cogs"></i></div>
+<h3>Mechanical &amp; Electronic Design</h3>
+</div>
+<div class="skill-tags">
+<span class="skill-tag">SolidWorks</span><span class="skill-tag">CATIA</span><span class="skill-tag">Altium Designer</span><span class="skill-tag">MATLAB</span><span class="skill-tag">Fluid Mechanics</span><span class="skill-tag">PCB Design</span><span class="skill-tag">Industrial Maintenance</span><span class="skill-tag">Reliability Engineering</span>
+</div>
+</div>
+<div class="skill-category animate-on-scroll">
+<div class="skill-category-header">
+<div class="skill-category-icon"><i class="fas fa-users"></i></div>
+<h3>Professional Skills</h3>
+</div>
+<div class="skill-tags">
+<span class="skill-tag">Technical Coordination</span><span class="skill-tag">Teamwork</span><span class="skill-tag">Analytical Thinking</span><span class="skill-tag">Organization</span><span class="skill-tag">Adaptability</span><span class="skill-tag">Time Management</span>
+</div>
+</div>
+</div>
         </div>
     </section>
 
@@ -713,7 +795,7 @@
                     <div class="edu-content">
                         <div class="edu-icon"><i class="fas fa-university"></i></div>
                         <h3>Engineering Diploma in Mechatronics</h3>
-                        <p class="edu-spec">Specialization: Management Systems & Automation</p>
+                        <p class="edu-spec">Specialization: Management Systems &amp; Automation</p>
                         <p class="edu-school">
                             <i class="fas fa-map-marker-alt"></i>
                             ESPRIT — Tunis, Tunisia
@@ -766,24 +848,61 @@
                 </div>
             </div>
 
-            <!-- Activities -->
-            <div class="activities-section animate-on-scroll">
-                <h3 class="activities-title">
-                    <i class="fas fa-users"></i>
-                    Leadership & Activities
-                </h3>
-                <div class="activities-grid">
-                    <div class="activity-card">
-                        <div class="activity-icon"><i class="fas fa-sitemap"></i></div>
-                        <h4>WIE Affinity Group Coordinator</h4>
-                        <p>IEEE Tunisia Section</p>
-                    </div>
-                    <div class="activity-card">
-                        <div class="activity-icon"><i class="fas fa-user-friends"></i></div>
-                        <h4>Active Member</h4>
-                        <p>Multiple university clubs</p>
-                    </div>
-                </div>
+        </div>
+    </section>
+
+    <!-- ===================== COMMUNITY SECTION ===================== -->
+    <section id="community" class="section community-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-users" aria-hidden="true"></i> Community Engagement</span>
+                <h2 class="section-title">IEEE, Leadership &amp; Community</h2>
+                <div class="section-line"></div>
+            </div>
+            <p class="community-intro">Alongside my industrial engineering career, I actively contribute to the engineering community through IEEE, university clubs, technical challenges, knowledge sharing and professional networking.</p>
+            <div class="community-grid">
+<article class="community-card animate-on-scroll">
+ <div class="community-card-header"><span class="community-icon"><i class="fas fa-users" aria-hidden="true"></i></span><span class="community-category">Leadership &amp; volunteering</span></div>
+ <h3>IEEE Women in Engineering (WIE)</h3>
+ <p>Served as Vice-Chair of the WIE Student Branch Affinity Group at ESPRIT, and held a SAC Coordinator role for the WIE Affinity Group during the 2024 mandate. Also identified as a volunteer and project lead for sustainability initiatives.</p>
+ <div class="community-tags"><span>Leadership</span><span>Volunteering</span><span>Sustainability</span><span>Student Engagement</span></div>
+ <figure class="community-media project-media"><a href="ieee-wie-vice-chair.webp" target="_blank" rel="noopener noreferrer"><img src="ieee-wie-vice-chair.webp" alt="Taha Haddad in IEEE ESPRIT WIE Student Branch Affinity Group Vice-Chair announcement portrait" loading="lazy" decoding="async"></a><figcaption>Vice-Chair appointment announcement — IEEE ESPRIT WIE SBAG.</figcaption></figure>
+ </article>
+<article class="community-card animate-on-scroll">
+ <div class="community-card-header"><span class="community-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><span class="community-category">Knowledge sharing</span></div>
+ <h3>IEEE Membership Benefits Session</h3>
+ <p>Featured as the invited speaker in a session announced by the IEEE SESAME Student Branch, covering technical resources, networking, professional development and international IEEE opportunities for students and young professionals.</p>
+ <div class="community-tags"><span>Public Speaking</span><span>Mentoring</span><span>Professional Development</span></div>
+ <div class="community-media-pair"><figure class="community-media project-media"><a href="ieee-membership-speaker.webp" target="_blank" rel="noopener noreferrer"><img src="ieee-membership-speaker.webp" alt="IEEE SESAME event poster featuring Taha Haddad for a membership benefits session" loading="lazy" decoding="async"></a><figcaption>Event poster — IEEE SESAME Student Branch.</figcaption></figure></div>
+ </article>
+<article class="community-card animate-on-scroll">
+ <div class="community-card-header"><span class="community-icon"><i class="fas fa-people-group" aria-hidden="true"></i></span><span class="community-category">Congress participation</span></div>
+ <h3>IEEE TSYP13 — 5th consecutive participation</h3>
+ <p>Participated in the 13th IEEE Tunisian Students and Young Professionals Congress, marking my fifth consecutive attendance. The congress brought together hands-on workshops, technical sessions and networking with engineering peers and industry experts.</p>
+ <div class="community-tags"><span>Workshops</span><span>Engineering Community</span><span>Networking</span></div>
+ <figure class="community-media project-media"><a href="ieee-tsyp13.webp" target="_blank" rel="noopener noreferrer"><img src="ieee-tsyp13.webp" alt="Portrait of Taha Haddad and a collage of TSYP13 event materials and congress highlights" loading="lazy" decoding="async"></a><figcaption>TSYP13 — congress highlights.</figcaption></figure>
+ </article>
+<article class="community-card animate-on-scroll">
+ <div class="community-card-header"><span class="community-icon"><i class="fas fa-globe" aria-hidden="true"></i></span><span class="community-category">Congress participation</span></div>
+ <h3>IEEE TSYP12</h3>
+ <p>Participated in the 12th IEEE Tunisian Students and Young Professionals Congress, exchanging ideas with IEEE members and discussing initiatives that promote diversity, inclusion and innovation in engineering.</p>
+ <div class="community-tags"><span>Diversity &amp; Inclusion</span><span>Innovation</span><span>Networking</span></div>
+ <figure class="community-media project-media"><a href="ieee-tsyp12.webp" target="_blank" rel="noopener noreferrer"><img src="ieee-tsyp12.webp" alt="Taha Haddad at the TSYP12 congress backdrop" loading="lazy" decoding="async"></a><figcaption>TSYP12 — congress participation.</figcaption></figure>
+ </article>
+<article class="community-card animate-on-scroll">
+ <div class="community-card-header"><span class="community-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span><span class="community-category">Technical challenge</span></div>
+ <h3>IEEE TSYP11 — PCB Technical Challenge</h3>
+ <p>Co-presented an air-pollution monitoring PCB design concept during the technical challenge organized by the IEEE Tunisia Section SSCS Chapter. The project explored sensor integration and the measurement and processing of real-time air quality data.</p>
+ <div class="community-tags"><span>PCB Design</span><span>Air Quality</span><span>Technical Presentation</span></div>
+ <figure class="community-media project-media"><a href="ieee-tsyp11-pcb-challenge.webp" target="_blank" rel="noopener noreferrer"><img src="ieee-tsyp11-pcb-challenge.webp" alt="TSYP11 PCB technical challenge presentation photograph" loading="lazy" decoding="async"></a><figcaption>TSYP11 — technical challenge presentation.</figcaption></figure>
+ </article>
+<article class="community-card animate-on-scroll">
+ <div class="community-card-header"><span class="community-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><span class="community-category">Professional development</span></div>
+ <h3>WIE ACT 3.0 — Cybersecurity</h3>
+ <p>Participated in WIE ACT 3.0, focused on cybersecurity, and engaged with technology professionals. A highlight was meeting Thomas Coughlin and exchanging perspectives within the IEEE community.</p>
+ <div class="community-tags"><span>Cybersecurity</span><span>Professional Growth</span><span>Networking</span></div>
+ <figure class="community-media project-media"><a href="ieee-wie-act.webp" target="_blank" rel="noopener noreferrer"><img src="ieee-wie-act.webp" alt="Taha Haddad and Thomas Coughlin at WIE ACT 3.0" loading="lazy" decoding="async"></a><figcaption>WIE ACT 3.0 — event participation.</figcaption></figure>
+ </article>
             </div>
         </div>
     </section>
@@ -798,10 +917,7 @@
             </div>
             <div class="contact-grid">
                 <div class="contact-info animate-on-scroll">
-                    <p class="contact-intro">
-                        I'm open to opportunities in industrial engineering, supplier quality,
-                        automation, and Industry 4.0. Feel free to reach out!
-                    </p>
+                    <p class="contact-intro">Let’s connect to discuss production engineering, industrial systems, FMEA, automation and continuous improvement opportunities.</p>
                     <div class="contact-cards">
                         <a href="mailto:haddad.taha@esprit.tn" class="contact-card" id="contact-email">
                             <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
@@ -819,8 +935,7 @@
                             </div>
                             <i class="fas fa-arrow-right"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/taha-haddad/" target="_blank" class="contact-card"
-                            id="contact-linkedin">
+                        <a href="https://www.linkedin.com/in/taha-haddad/" target="_blank" class="contact-card" id="contact-linkedin" rel="noopener noreferrer">
                             <div class="contact-card-icon"><i class="fab fa-linkedin-in"></i></div>
                             <div class="contact-card-info">
                                 <span class="contact-card-label">LinkedIn</span>
@@ -832,7 +947,7 @@
                             <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div class="contact-card-info">
                                 <span class="contact-card-label">Location</span>
-                                <span class="contact-card-value">Bizerte, Tunisia</span>
+                                <span class="contact-card-value">Tunisia</span>
                             </div>
                         </div>
                     </div>
@@ -853,14 +968,11 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Your message..."
-                                required></textarea>
+                            <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Message
-                        </button>
-                    </form>
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn"><i class="fas fa-envelope"></i> Open Email Draft</button>
+                    <p class="form-note" role="status" id="formStatus" aria-live="polite">This opens your email application; no message is sent automatically.</p>
+</form>
                 </div>
             </div>
         </div>
@@ -873,13 +985,10 @@
                 <div class="footer-logo">
                     <span class="logo-bracket">&lt;</span>TH<span class="logo-bracket">/&gt;</span>
                 </div>
-                <p class="footer-text">
-                    Designed & Built by Taha Haddad &copy; 2025
-                </p>
+                <p class="footer-text">Taha Haddad © 2026</p>
                 <div class="footer-socials">
                     <a href="mailto:haddad.taha@esprit.tn" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/taha-haddad/" target="_blank" aria-label="LinkedIn"><i
-                            class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.linkedin.com/in/taha-haddad/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
                     <a href="tel:+21658414916" aria-label="Phone"><i class="fas fa-phone-alt"></i></a>
                 </div>
             </div>
@@ -891,6 +1000,11 @@
         <i class="fas fa-chevron-up"></i>
     </button>
 
+    <dialog id="imageDialog" class="image-dialog" aria-label="Portfolio image viewer">
+        <div class="viewer-top"><span id="viewerCount"></span><button type="button" id="viewerClose" aria-label="Close image viewer">✕</button></div>
+        <div class="viewer-stage"><button type="button" id="viewerPrev" aria-label="Previous image">‹</button><img id="viewerImage" alt=""><button type="button" id="viewerNext" aria-label="Next image">›</button></div>
+        <p id="viewerCaption"></p>
+    </dialog>
     <script src="script.js"></script>
 </body>
 
