@@ -1,0 +1,300 @@
+/* Cinematic motion tokens. Content is visible before and after every animation. */
+:root {
+  --motion-in: cubic-bezier(.22, 1, .36, 1);
+  --motion-interact: cubic-bezier(.2, .8, .2, 1);
+  --motion-fast: 150ms;
+  --motion-enter: 520ms;
+  --motion-photo: 680ms;
+  --motion-step: 55ms;
+  --motion-accent: var(--signal);
+  --motion-drop: 7px;
+  --motion-begin: .75;
+  --heart-cycle: 2300ms;
+}
+
+:root[data-motion="premium"] {
+  --motion-enter: 400ms;
+  --motion-photo: 490ms;
+  --motion-step: 43ms;
+  --motion-drop: 5px;
+  --motion-begin: .81;
+}
+
+:root[data-motion="minimal"] {
+  --motion-enter: 145ms;
+  --motion-photo: 145ms;
+  --motion-step: 0ms;
+  --motion-drop: 0px;
+  --motion-begin: .93;
+}
+
+:root[data-motion-compact]:is([data-motion="premium"], [data-motion="cinematic"]) {
+  --motion-enter: 365ms;
+  --motion-photo: 400ms;
+  --motion-step: 35ms;
+  --motion-drop: 4px;
+  --motion-begin: .84;
+}
+
+[data-motion-enter] {
+  animation: motion-rise var(--motion-enter) var(--motion-in) both;
+  animation-delay: calc(var(--motion-order, 0) * var(--motion-step));
+}
+
+[data-motion-enter="photo"] {
+  --motion-drop: 0px;
+  animation-duration: var(--motion-photo);
+}
+
+[data-motion="cinematic"]:not([data-motion-compact])
+:is(.case-hero, .project-card[data-layout="side"], .project-card[data-layout="wide"]) .project-image[data-motion-enter="photo"],
+[data-motion="cinematic"]:not([data-motion-compact]) .community-card:first-child [data-motion-enter="photo"] {
+  animation-name: motion-photo-mask;
+}
+
+[data-motion-enter="headline"],
+[data-motion-enter="card"] { position: relative; }
+
+[data-motion="cinematic"] [data-motion-enter="headline"]::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  inset-inline-start: 0;
+  width: min(160px, 45%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--motion-accent), transparent);
+  pointer-events: none;
+  transform-origin: left;
+  animation: motion-scan 560ms var(--motion-in) both;
+}
+
+[data-motion="cinematic"] .credential[data-motion-enter] {
+  animation-name: motion-document;
+}
+
+[data-motion-enter]:focus-within,
+[data-motion-startup] .human-enter:focus-within,
+[data-motion-startup] .human-portrait:focus-within > a {
+  animation: none !important;
+}
+
+@keyframes motion-rise {
+  from { opacity: var(--motion-begin); translate: 0 var(--motion-drop); }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes motion-photo-mask {
+  from { opacity: .78; clip-path: polygon(0 0, 100% 0, 100% 77%, 0 94%); }
+  to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes motion-document {
+  from { opacity: .74; translate: 0 5px; clip-path: inset(0 0 11% 0 round 8px); }
+  to { opacity: 1; translate: none; clip-path: inset(0 round 8px); }
+}
+
+@keyframes motion-scan {
+  0% { opacity: 0; scale: .07 1; }
+  32% { opacity: .93; }
+  100% { opacity: 0; scale: 1 1; }
+}
+
+/* The headline and portrait are visible at full opacity on the first frame. */
+[data-motion-startup] :is(.human-position,.human-name,.human-intro,.human-actions) {
+  animation: hero-arrive 360ms var(--motion-in) both;
+}
+[data-motion-startup] .human-name { animation-delay: 45ms; }
+[data-motion-startup] .human-intro { animation-delay: 90ms; }
+[data-motion-startup] .human-actions { animation-delay: 135ms; }
+@keyframes hero-arrive {
+  from { opacity: .94; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+[data-motion-startup]:is([data-motion="premium"], [data-motion="cinematic"]) .hero-human .industrial-heart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--motion-accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: motion-frame 660ms var(--motion-in) 150ms both;
+}
+
+[data-motion-startup]:is([data-motion="premium"], [data-motion="cinematic"]) .nav-signal-pin:first-child {
+  animation: motion-frame .38s var(--motion-in) .7s both;
+}
+
+
+
+@keyframes motion-frame {
+  0%, 32%, 57%, 100% { opacity: .17; }
+  17%, 45% { opacity: .91; }
+}
+
+:is([data-motion="cinematic"], [data-motion="premium"]) .edu-grid {
+  position: relative;
+}
+
+:is([data-motion="cinematic"], [data-motion="premium"]) .edu-grid::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0 8% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--motion-accent), transparent);
+}
+
+.edu-grid:has([data-motion-enter])::before {
+  transform-origin: left;
+  animation: motion-scan 600ms var(--motion-in) both;
+}
+
+.credential:hover, #contactForm :is(input, textarea):focus { border-color: var(--accent); }
+.credential { transition: border-color var(--motion-fast) var(--motion-interact); }
+#contactForm :is(input, textarea) { transition: border-color var(--motion-fast) var(--motion-interact); }
+
+[data-motion]:not([data-motion="off"]) :is(.inline-link, .case-back, .footer-links a, .human-links a) {
+  transition: color var(--motion-fast) var(--motion-interact);
+}
+
+:is(.inline-link, .case-back, .footer-links a, .human-links a):hover { color: var(--accent); }
+
+.footer-processor {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border-radius: 5px;
+  color: var(--text);
+}
+
+.footer-processor::after {
+  position: absolute;
+  top: 50%;
+  content: "";
+  width: 14px;
+  height: 1px;
+  inset-inline-end: 100%;
+  background: linear-gradient(90deg, transparent, var(--motion-accent));
+  opacity: .55;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="cinematic"] .footer-processor:hover .nav-processor-bolt,
+  [data-motion="premium"] .footer-processor:hover .nav-processor-bolt,
+  [data-motion="cinematic"] .footer-processor:focus-visible .nav-processor-bolt,
+  [data-motion="premium"] .footer-processor:focus-visible .nav-processor-bolt {
+    animation: nav-heartbeat 630ms var(--motion-in);
+  }
+}
+
+.motion-settings {
+  width: min(430px, calc(100% - 30px));
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(15px, 4vw, 24px);
+  box-shadow: var(--shadow);
+}
+
+.motion-settings::backdrop { background: var(--scrim); }
+.motion-settings form { display: grid; gap: 13px; }
+.motion-settings-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.motion-settings h2 { font-size: clamp(1.38rem, 5vw, 1.75rem); }
+.motion-settings fieldset { display: grid; gap: 7px; min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.motion-settings legend { color: var(--muted); font-size: .84rem; margin-bottom: 7px; }
+.nav-motion { position: relative; }
+.appearance-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .87rem;
+}
+.appearance-option:has(input:checked) { background: var(--bg); border-color: var(--accent); }
+.appearance-option:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.appearance-option input { margin: 0; accent-color: var(--blue); }
+.appearance-option .nav-icon { color: var(--muted); }
+.motion-settings { max-height: calc(100dvh - 28px); overflow: auto; }
+
+html[data-motion="off"] { scroll-behavior: auto; }
+[data-motion="minimal"] :is(.hero, .project-card, .gallery-item) img,
+[data-motion="off"] :is(.hero, .project-card, .gallery-item) img { transform: none; }
+[data-motion="minimal"] :is(.project-card, .button):hover,
+[data-motion="off"] :is(.project-card, .button):hover { transform: none; }
+[data-motion="minimal"] .project-card:hover .project-arrow,
+[data-motion="off"] .project-card:hover .project-arrow { transform: none; }
+:is([data-motion="minimal"], [data-motion="off"]) .project-card::after,
+:is([data-motion="minimal"], [data-motion="off"]) .brand .nav-processor-bolt,
+:is([data-motion="minimal"], [data-motion="off"]) .journey-entry-node[data-pulse],
+:is([data-motion="minimal"], [data-motion="off"]) .journey-tab-node[data-pulse] { animation: none; }
+
+html[data-motion-paused] *, html[data-motion-paused] *::before, html[data-motion-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 740px) {
+  :is([data-motion="premium"], [data-motion="cinematic"]) .edu-grid::before {
+    inset: 3% auto 3% -6px;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, transparent, var(--motion-accent), transparent);
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-enter], [data-motion-enter]::after, .footer-processor .nav-processor-bolt { animation: none !important; }
+}
+
+/* Industrial Energy Shift. The scan animates only its opacity and transform. */
+.theme-scan {
+  position: fixed;
+  z-index: 15;
+  inset: 0 0 auto;
+  height: 2px;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--scan-origin, 50%) 50%, var(--energy-primary), transparent 73%);
+  transform-origin: var(--scan-origin, 50%) 50%;
+  pointer-events: none;
+}
+
+@media (min-width: 741px) and (pointer: fine) {
+  .theme-scan::before {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+    background: radial-gradient(ellipse at var(--scan-origin, 50%) 50%, var(--energy-halo), transparent 71%);
+    opacity: .4;
+  }
+}
+
+/* Keep paired foreground/background colors readable for the entire sweep. */
+:root[data-theme-shift] { overflow-anchor: none; }
+:root[data-theme-shift] .nav-shell { transition: min-height .17s ease; }
+:root[data-theme-shift] :is(.nav-control,.button,.project-card,.project-filters button,
+  .journey-tab,.inline-link,.case-back,.footer-links a,.human-links a,.credential,input,textarea) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-scan,.theme-impulse { display: none; }
+}
+
+/* Keep the static PCB landmarks as complexity decreases. */
+[data-render-profile="mobile"] .heart-energy {
+  display: none;
+}
+[data-render-profile="adaptive"] .nav-shell { backdrop-filter: blur(6px); }
+[data-render-profile="mobile"] .nav-shell { backdrop-filter: none; }
+
+.nav-loading .nav-motion[hidden] { display: inline-flex !important; visibility: hidden; }

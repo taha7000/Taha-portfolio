@@ -1,12 +1,13 @@
 {
   "name": "taha-haddad-portfolio",
-  "version": "1.0.0",
+  "version": "12.1.0",
   "private": true,
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "security:update": "node build.mjs --refresh-csp",
+    "check": "node check.mjs && node test-adaptive.cjs"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.0",
     "esbuild": "^0.25.0"
   }
 }
