@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Taha Haddad social card</title>
+<style>
+@font-face { font-family: Space Grotesk; src: url('../space-grotesk-latin-wght-normal.woff2'); font-weight: 300 700; }
+@font-face { font-family: Inter; src: url('../inter-latin-wght-normal.woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 1200px; height: 630px;
+  padding: 72px; display: grid; align-items: center; grid-template-columns: 1.8fr 1fr;
+  background: #080f1e; color: #f8fafc; font-family: Inter, sans-serif;
+}
+main { border-top: 1px solid #294157; padding: 40px 0; }
+h1 { margin: 6px 0 18px; font: 700 93px/.98 "Space Grotesk", sans-serif; letter-spacing: -.068em; }
+.role { margin: 0; font-size: 22px; font-weight: 550; color: #bac9db; }
+.kicker { margin: 0; color: #22d3ee; font-size: 14px; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; }
+figure { margin: 0; justify-self: end; }
+figcaption { margin-top: 2px; font-size: 13px; letter-spacing: .12em; text-align: center; color: #bac9db; text-transform: uppercase; }
+.heart-art { display: block; width: 330px; height: 330px; }
+.heart-board-traces,.heart-vias { fill:none; stroke:#06b6d4; stroke-width:.7; opacity:.8; }
+.heart-frame-light { stop-color:#c5d0d9; } .heart-frame-dark { stop-color:#647588; }
+.heart-face-light { stop-color:#26333f; } .heart-face-dark { stop-color:#111820; }
+.heart-pins { fill:none; stroke:#c5d0d9; stroke-width:2.5; }
+.heart-face { fill:url(#heart-face); } .heart-brush { fill:url(#heart-brush); }
+.heart-grain { stroke:#a1b8ca; stroke-width:.2; opacity:.45; }
+.heart-package { fill:url(#heart-frame); } .heart-package-shadow { fill:#040a15; }
+.heart-monogram { fill:#f8fafc; } .heart-bolt-base { fill:#22d3ee; }
+.heart-energy { display:none; }
+</style>
+<main><p class="kicker">Engineering portfolio</p><h1>Taha Haddad</h1><p class="role">Production &amp; Mechatronics Engineer</p></main>
+<figure><svg class="heart-art" width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+    <defs>
+      <linearGradient id="heart-frame" x2="1" y2="1">
+        <stop offset="0" class="heart-frame-light"/>
+        <stop offset=".48" class="heart-frame-dark"/>
+        <stop offset=".76" class="heart-frame-light"/>
+        <stop offset="1" class="heart-frame-dark"/>
+      </linearGradient>
+      <linearGradient id="heart-face" x2="0" y2="1">
+        <stop offset="0" class="heart-face-light"/>
+        <stop offset="1" class="heart-face-dark"/>
+      </linearGradient>
+      <pattern id="heart-brush" width="13" height="3" patternUnits="userSpaceOnUse">
+        <path d="M0 1H8m3 0h2M3 2h9" class="heart-grain"/>
+      </pattern>
+      <path id="heart-route-0" pathLength="1" d="M48 38V23L35 10H24"/><path id="heart-route-1" pathLength="1" d="M56 38V18L50 12V5"/><path id="heart-route-2" pathLength="1" d="M72 38V18L78 12V5"/><path id="heart-route-3" pathLength="1" d="M80 38V23L93 10h11"/>
+      <path id="heart-bolt-shape" d="M65 49l-9 17h6l-3 13 10-17h-6z"/>
+    </defs>
+    <g class="heart-board-traces"><g transform="rotate(0 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g><g transform="rotate(90 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g><g transform="rotate(180 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g><g transform="rotate(270 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g></g>
+    <g class="heart-vias"><g transform="rotate(0 64 64)"><circle cx="24" cy="10" r="1.45"/><circle cx="50" cy="5" r="1.45"/><circle cx="78" cy="5" r="1.45"/><circle cx="104" cy="10" r="1.45"/></g><g transform="rotate(90 64 64)"><circle cx="24" cy="10" r="1.45"/><circle cx="50" cy="5" r="1.45"/><circle cx="78" cy="5" r="1.45"/><circle cx="104" cy="10" r="1.45"/></g><g transform="rotate(180 64 64)"><circle cx="24" cy="10" r="1.45"/><circle cx="50" cy="5" r="1.45"/><circle cx="78" cy="5" r="1.45"/><circle cx="104" cy="10" r="1.45"/></g><g transform="rotate(270 64 64)"><circle cx="24" cy="10" r="1.45"/><circle cx="50" cy="5" r="1.45"/><circle cx="78" cy="5" r="1.45"/><circle cx="104" cy="10" r="1.45"/></g></g>
+    <g class="heart-pins"><g transform="rotate(0 64 64)"><path d="M48 29v10m8-10v10m16-10v10m8-10v10"/></g><g transform="rotate(90 64 64)"><path d="M48 29v10m8-10v10m16-10v10m8-10v10"/></g><g transform="rotate(180 64 64)"><path d="M48 29v10m8-10v10m16-10v10m8-10v10"/></g><g transform="rotate(270 64 64)"><path d="M48 29v10m8-10v10m16-10v10m8-10v10"/></g></g>
+    <path class="heart-package-shadow" d="M43 38h42l5 5v42l-5 5H43l-5-5V43z" transform="translate(0 2)"/>
+    <path class="heart-package" d="M43 38h42l5 5v42l-5 5H43l-5-5V43z"/>
+    <path class="heart-face" d="M45 42h38l3 3v38l-3 3H45l-3-3V45z"/>
+    <path class="heart-brush" d="M45 42h38l3 3v38l-3 3H45l-3-3V45z"/>
+    <path class="heart-monogram" d="M46 54h14v4h-5v16h-4V58h-5zm22 0h4v8h6v-8h4v20h-4v-8h-6v8h-4z"/>
+    <use class="heart-bolt-base" href="#heart-bolt-shape"/>
+    <g class="heart-energy" hidden>
+      <g class="heart-traces"><g transform="rotate(0 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g><g transform="rotate(90 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g><g transform="rotate(180 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g><g transform="rotate(270 64 64)"><use href="#heart-route-0"/><use href="#heart-route-1"/><use href="#heart-route-2"/><use href="#heart-route-3"/></g></g>
+      <use class="heart-bolt" href="#heart-bolt-shape"/>
+    </g>
+  </svg><figcaption>The Heart of Industry</figcaption></figure>
+</html>
