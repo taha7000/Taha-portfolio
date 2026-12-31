@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 34 60 60">
+  
+  <path class="chip-mark-frame" d="M43 38h42l5 5v42l-5 5H43l-5-5V43z" fill="#78889a"/>
+  <path class="chip-mark-face" d="M45 42h38l3 3v38l-3 3H45l-3-3V45z" fill="#17212d"/>
+  <path class="chip-mark-letters" d="M46 54h14v4h-5v16h-4V58h-5zm22 0h4v8h6v-8h4v20h-4v-8h-6v8h-4z" fill="#f8fafc"/>
+  <path class="nav-processor-bolt" d="M65 49l-9 17h6l-3 13 10-17h-6z" fill="#22d3ee"/>
+</svg>
